@@ -1,0 +1,790 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  color: #172f50;
+  background: #f3f7fc;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  min-height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #102846;
+  color: white;
+  box-shadow: 0 5px 25px rgba(12, 35, 64, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand-icon {
+  color: #73c8ff;
+  font-size: 29px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #c3d4e9;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #73c8ff;
+}
+
+.theme-button {
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-radius: 30px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.theme-button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* HOMEPAGE */
+
+.home {
+  max-width: 1200px;
+  margin: auto;
+  padding: 90px 35px 35px;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  min-height: 490px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #2687d2;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.hero-copy h1 {
+  max-width: 550px;
+  font-size: clamp(40px, 5vw, 61px);
+  line-height: 1.15;
+  letter-spacing: -3px;
+  font-weight: 800;
+  color: #102846;
+}
+
+.hero-copy h1 span {
+  display: block;
+  color: #329de5;
+}
+
+.hero-copy > p {
+  max-width: 450px;
+  color: #71839a;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-top: 22px;
+}
+
+.city-controls {
+  margin-top: 38px;
+}
+
+.city-controls label {
+  display: block;
+  margin-bottom: 11px;
+  color: #243e5e;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.control-row {
+  display: flex;
+  gap: 12px;
+}
+
+.control-row select {
+  min-width: 220px;
+  padding: 14px 17px;
+  background: white;
+  border: 1px solid #d8e4f1;
+  border-radius: 12px;
+  color: #18395e;
+  outline: none;
+  cursor: pointer;
+}
+
+.control-row select:focus {
+  border-color: #329de5;
+}
+
+.unit-button {
+  width: 55px;
+  border: none;
+  border-radius: 12px;
+  background: #176cb4;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.unit-button:hover {
+  background: #10558f;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  color: #74879f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  background: #2ebd85;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(46, 189, 133, 0.12);
+}
+
+/* WEATHER DISPLAY */
+
+.weather-area {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 430px;
+}
+
+.weather-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, #a6dcff, #d8efff);
+  top: 10px;
+  right: 10px;
+  opacity: 0.65;
+}
+
+.decoration-two {
+  width: 140px;
+  height: 140px;
+  background: #b8dfff;
+  bottom: 15px;
+  left: 0;
+  opacity: 0.55;
+}
+
+/* WEATHER CARD */
+
+.weather-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  padding: 32px;
+  border-radius: 28px;
+  color: white;
+  background: linear-gradient(145deg, #173d68, #1878b9);
+  box-shadow: 0 25px 55px rgba(24, 83, 133, 0.25);
+  overflow: hidden;
+}
+
+.weather-card::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  top: -110px;
+  right: -80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+}
+
+.weather-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.weather-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #b8e4ff;
+}
+
+.weather-symbol {
+  font-size: 22px;
+  color: #9bdcff;
+}
+
+.weather-location {
+  margin-top: 32px;
+}
+
+.weather-location h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.location-label {
+  display: block;
+  margin-top: 5px;
+  color: #c1e2f9;
+  font-size: 12px;
+}
+
+.temperature-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.temperature-section h1 {
+  font-size: 66px;
+  line-height: 1.1;
+  letter-spacing: -4px;
+}
+
+.temperature-section h1 span {
+  font-size: 27px;
+  letter-spacing: 0;
+}
+
+.temperature-section p {
+  margin-top: 10px;
+  color: #d1eaff;
+  text-transform: capitalize;
+  font-size: 14px;
+}
+
+.temperature-section img {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+}
+
+.weather-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin: 22px 0;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.weather-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 12px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.11);
+}
+
+.detail-icon {
+  font-size: 22px;
+}
+
+.weather-detail small {
+  display: block;
+  color: #c5e3fa;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.weather-detail strong {
+  font-size: 13px;
+}
+
+.status-card {
+  position: relative;
+  z-index: 1;
+  padding: 35px;
+  background: white;
+  border-radius: 20px;
+  color: #42617e;
+  box-shadow: 0 15px 35px rgba(16,44,80,0.1);
+}
+
+.error {
+  position: relative;
+  z-index: 2;
+  color: #c62828;
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+/* BOTTOM NOTE */
+
+.bottom-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #dce6f1;
+  margin-top: 55px;
+  padding: 25px 0;
+  color: #8495aa;
+  font-size: 12px;
+}
+
+.bottom-note div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bottom-icon {
+  color: #3199dc;
+  font-size: 20px;
+}
+
+/* ABOUT AND CONTACT */
+
+.page {
+  max-width: 850px;
+  margin: 65px auto;
+  padding: 35px 25px;
+}
+
+.about-page {
+  text-align: center;
+}
+
+.about-page h1,
+.page h1 {
+  font-size: 42px;
+  letter-spacing: -1.5px;
+  color: #102846;
+  margin-bottom: 20px;
+}
+
+.about-intro {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #71839a;
+  line-height: 2;
+  font-size: 16px;
+}
+
+.about-section {
+  margin-top: 45px;
+  padding: 28px;
+  background: white;
+  border: 1px solid #e2ebf5;
+  border-radius: 18px;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(16,44,80,0.04);
+}
+
+.about-section h2 {
+  color: #176cb4;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.about-section p {
+  color: #71839a;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+
+/* CONTACT PAGE REDESIGN */
+
+.contact-page {
+  max-width: 1100px;
+  padding-top: 55px;
+}
+
+.contact-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.contact-heading h1 {
+  font-size: 40px;
+  letter-spacing: -1.5px;
+  margin-bottom: 15px;
+}
+
+.contact-heading p {
+  color: #71839a;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.contact-info {
+  padding: 38px 30px;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(145deg, #102846, #1878b9);
+  box-shadow: 0 15px 35px rgba(16, 44, 80, 0.15);
+}
+
+.contact-info-icon {
+  display: inline-block;
+  color: #8bd3ff;
+  font-size: 35px;
+  margin-bottom: 35px;
+}
+
+.contact-info h2 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.contact-info > p {
+  color: #c4def2;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.contact-info-item > span {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.13);
+  font-size: 20px;
+}
+
+.contact-info-item strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.contact-info-item small {
+  color: #c4def2;
+  font-size: 11px;
+}
+
+.contact-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 35px;
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #e2ebf5;
+  box-shadow: 0 15px 35px rgba(16, 44, 80, 0.07);
+}
+
+.contact-form h2 {
+  color: #102846;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.form-description {
+  color: #8495aa;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.contact-form label {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #243e5e;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #d8e4f1;
+  border-radius: 11px;
+  background: #f9fbfe;
+  color: #18395e;
+  font-size: 13px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #329de5;
+  box-shadow: 0 0 0 3px rgba(50,157,229,0.1);
+}
+
+.contact-form textarea {
+  min-height: 120px;
+}
+
+.contact-form button {
+  margin-top: 12px;
+  padding: 15px;
+  border-radius: 11px;
+  background: #176cb4;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #10558f;
+}
+
+/* CONTACT DARK MODE */
+
+.dark .contact-heading p {
+  color: #afc4da;
+}
+
+.dark .contact-form h2 {
+  color: #e8f3ff;
+}
+
+.dark .form-description {
+  color: #afc4da;
+}
+
+/* CONTACT MOBILE DESIGN */
+
+@media (max-width: 750px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-heading h1 {
+    font-size: 32px;
+  }
+
+  .contact-info {
+    padding: 30px 25px;
+  }
+
+  .contact-form {
+    padding: 25px 20px;
+  }
+}
+
+
+/* DARK MODE */
+
+.app.dark {
+  background: #09192c;
+  color: #e8f3ff;
+}
+
+.dark .hero-copy h1,
+.dark .about-page h1,
+.dark .page h1 {
+  color: #e8f3ff;
+}
+
+.dark .hero-copy > p,
+.dark .hero-note {
+  color: #a8bfd7;
+}
+
+.dark .city-controls label {
+  color: #d7e9fb;
+}
+
+.dark .bottom-note {
+  border-color: #29425e;
+  color: #9bb2cc;
+}
+
+.dark .about-intro {
+  color: #afc4da;
+}
+
+.dark .about-section,
+.dark .contact-form {
+  background: #142d48;
+  border-color: #29425e;
+}
+
+.dark .about-section p {
+  color: #afc4da;
+}
+
+.dark .about-section h2,
+.dark .contact-form label {
+  color: #83caff;
+}
+
+.dark .contact-form input,
+.dark .contact-form textarea {
+  background: #0d2239;
+  color: white;
+  border-color: #35516f;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-copy > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .control-row {
+    justify-content: center;
+  }
+
+  .hero-note {
+    justify-content: center;
+  }
+
+  .weather-area {
+    min-height: 390px;
+  }
+
+  .home {
+    padding-top: 55px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 18px;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 22px;
+  }
+
+  .home {
+    padding: 45px 18px 20px;
+  }
+
+  .hero-copy h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  .weather-card {
+    padding: 25px 20px;
+  }
+
+  .temperature-section h1 {
+    font-size: 53px;
+  }
+
+  .temperature-section img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .weather-detail {
+    padding: 12px 8px;
+  }
+
+  .bottom-note {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .page {
+    margin: 35px auto;
+    padding: 20px;
+  }
+
+  .about-page h1,
+  .page h1 {
+    font-size: 32px;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+}
